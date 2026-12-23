@@ -1,0 +1,25 @@
+@base = http://localhost:8081/api
+
+### Создать карточку
+# @name product
+POST {{base}}/products
+Content-Type: application/json
+
+{"sku":"USB-01","name":"Кабель","minimum":3}
+
+### Приход. Повтор с тем же ключом безопасен
+POST {{base}}/products/{{product.response.body.$.id}}/movements
+Content-Type: application/json
+Idempotency-Key: c4f1f107-c716-4b81-a22b-8809922471c3
+
+{"delta":5,"note":"Поставка №23"}
+
+### Списание
+POST {{base}}/products/{{product.response.body.$.id}}/movements
+Content-Type: application/json
+Idempotency-Key: 3cac276e-e12d-43ba-a793-bf601740f38e
+
+{"delta":-4,"note":"Заказ №17"}
+
+### Остатки ниже минимума
+GET {{base}}/products?low=true

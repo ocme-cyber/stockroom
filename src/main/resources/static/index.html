@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Складской учёт · stockroom</title>
+<link rel="stylesheet" href="/app.css">
+<header><b>S</b><strong>stockroom</strong><span>Локальная версия</span></header>
+<main>
+<h1>Складской учёт</h1>
+<p>Поступления и списания в штуках. Выберите товар, чтобы посмотреть историю операций.</p>
+<div id="status" role="status"></div>
+<div class="columns">
+<aside><form id="new"><h2>Карточка товара</h2>
+<label>Артикул<input id="sku" required maxlength="40" placeholder="USB-01" pattern="[A-Za-z0-9._\-]+"></label>
+<label>Название<input id="name" required maxlength="120" placeholder="Кабель USB-C"></label>
+<label>Минимальный запас<input id="minimum" required type="number" min="0" value="3"></label>
+<button>Создать карточку</button></form>
+<form id="movement"><h2>Движение товара</h2><label>Товар<select required id="item"></select></label>
+<label>Операция<select id="direction"><option value="1">Приход</option><option value="-1">Списание</option></select></label>
+<label>Количество<input required id="units" type="number" min="1" value="1"></label>
+<label>Основание<input required id="note" maxlength="200" placeholder="Накладная №15"></label>
+<button>Провести операцию</button></form></aside>
+<article><section><h2>Остатки</h2><button class="alt" id="filter">Только ниже минимума</button><div id="catalog"></div></section>
+<section><h2>История выбранного товара</h2><div id="history"></div></section></article>
+</div>
+</main>
+<script src="/app.js" defer></script>
+</html>
